@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0"
+xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata"
+xmlns:sap="http://www.sap.com/Protocols/SAPData">
+<edmx:DataServices m:DataServiceVersion="2.0">
+    <Schema Namespace="ZMM_PICKING_SRV" xml:lang="en" sap:schema-version="1"
+    xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+    <EntityType Name="header" sap:content-version="1">
+        <Key>
+            <PropertyRef Name="sno"/>
+        </Key>
+        <Property Name="sno" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="sno" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <Property Name="vbeln" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="vbeln" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <Property Name="plant" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="plant" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <Property Name="warehouse" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="warehouse" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <NavigationProperty Name="navHeaderToItem" Relationship="ZMM_PICKING_SRV.navHeaderToItem" FromRole="FromRole_navHeaderToItem" ToRole="ToRole_navHeaderToItem"/>
+        <NavigationProperty Name="navHeaderToLog" Relationship="ZMM_PICKING_SRV.navHeaderToLog" FromRole="FromRole_navHeaderToLog" ToRole="ToRole_navHeaderToLog"/>
+        <NavigationProperty Name="navHeaderToSerial" Relationship="ZMM_PICKING_SRV.navHeaderToSerial" FromRole="FromRole_navHeaderToSerial" ToRole="ToRole_navHeaderToSerial"/>
+    </EntityType>
+    <EntityType Name="item" sap:content-version="1">
+        <Key>
+            <PropertyRef Name="sno"/>
+            <PropertyRef Name="matnr"/>
+            <PropertyRef Name="vbeln"/>
+        </Key>
+        <Property Name="sno" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="sno" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <Property Name="matnr" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="matnr" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <Property Name="maktx" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="maktx" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <Property Name="charg" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="charg" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <Property Name="quan" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="quan" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <Property Name="stType" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="stType" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <Property Name="stSection" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="stSection" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <Property Name="stBin" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="stBin" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <Property Name="vbeln" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="vbeln" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <Property Name="werks" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="werks" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <Property Name="lgnum" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="lgnum" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <Property Name="scannedQty" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="scannedQty" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <Property Name="tapos" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="tapos" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+    </EntityType>
+    <EntityType Name="Log" sap:content-version="1">
+        <Key>
+            <PropertyRef Name="sno"/>
+        </Key>
+        <Property Name="sno" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="sno" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <Property Name="msgType" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="msgType" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <Property Name="msgDesc" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="msgDesc" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+    </EntityType>
+    <EntityType Name="serialNo" sap:content-version="1">
+        <Key>
+            <PropertyRef Name="sno"/>
+        </Key>
+        <Property Name="sno" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="sno" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+        <Property Name="Serial" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Serial" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+    </EntityType>
+    <Association Name="navHeaderToLog" sap:content-version="1">
+        <End Type="ZMM_PICKING_SRV.header" Multiplicity="*" Role="FromRole_navHeaderToLog"/>
+        <End Type="ZMM_PICKING_SRV.Log" Multiplicity="*" Role="ToRole_navHeaderToLog"/>
+        <ReferentialConstraint>
+            <Principal Role="FromRole_navHeaderToLog">
+                <PropertyRef Name="sno"/>
+            </Principal>
+            <Dependent Role="ToRole_navHeaderToLog">
+                <PropertyRef Name="sno"/>
+            </Dependent>
+        </ReferentialConstraint>
+    </Association>
+    <Association Name="navHeaderToSerial" sap:content-version="1">
+        <End Type="ZMM_PICKING_SRV.header" Multiplicity="*" Role="FromRole_navHeaderToSerial"/>
+        <End Type="ZMM_PICKING_SRV.serialNo" Multiplicity="*" Role="ToRole_navHeaderToSerial"/>
+        <ReferentialConstraint>
+            <Principal Role="FromRole_navHeaderToSerial">
+                <PropertyRef Name="sno"/>
+            </Principal>
+            <Dependent Role="ToRole_navHeaderToSerial">
+                <PropertyRef Name="sno"/>
+            </Dependent>
+        </ReferentialConstraint>
+    </Association>
+    <Association Name="navHeaderToItem" sap:content-version="1">
+        <End Type="ZMM_PICKING_SRV.header" Multiplicity="*" Role="FromRole_navHeaderToItem"/>
+        <End Type="ZMM_PICKING_SRV.item" Multiplicity="*" Role="ToRole_navHeaderToItem"/>
+        <ReferentialConstraint>
+            <Principal Role="FromRole_navHeaderToItem">
+                <PropertyRef Name="sno"/>
+            </Principal>
+            <Dependent Role="ToRole_navHeaderToItem">
+                <PropertyRef Name="sno"/>
+            </Dependent>
+        </ReferentialConstraint>
+    </Association>
+    <EntityContainer Name="ZMM_PICKING_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+        <EntitySet Name="headerSet" EntityType="ZMM_PICKING_SRV.header" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+        <EntitySet Name="itemSet" EntityType="ZMM_PICKING_SRV.item" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+        <EntitySet Name="LogSet" EntityType="ZMM_PICKING_SRV.Log" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+        <EntitySet Name="serialNoSet" EntityType="ZMM_PICKING_SRV.serialNo" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+        <AssociationSet Name="navHeaderToItemSet" Association="ZMM_PICKING_SRV.navHeaderToItem" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+            <End EntitySet="headerSet" Role="FromRole_navHeaderToItem"/>
+            <End EntitySet="itemSet" Role="ToRole_navHeaderToItem"/>
+        </AssociationSet>
+        <AssociationSet Name="navHeaderToSerialSet" Association="ZMM_PICKING_SRV.navHeaderToSerial" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+            <End EntitySet="headerSet" Role="FromRole_navHeaderToSerial"/>
+            <End EntitySet="serialNoSet" Role="ToRole_navHeaderToSerial"/>
+        </AssociationSet>
+        <AssociationSet Name="navHeaderToLog_AssocSet" Association="ZMM_PICKING_SRV.navHeaderToLog" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+            <End EntitySet="headerSet" Role="FromRole_navHeaderToLog"/>
+            <End EntitySet="LogSet" Role="ToRole_navHeaderToLog"/>
+        </AssociationSet>
+    </EntityContainer>
+    <atom:link rel="self" href="http://abhinesh.dev.com:8000/sap/opu/odata/sap/ZMM_PICKING_SRV/$metadata"
+    xmlns:atom="http://www.w3.org/2005/Atom"/>
+    <atom:link rel="latest-version" href="http://abhinesh.dev.com:8000/sap/opu/odata/sap/ZMM_PICKING_SRV/$metadata"
+    xmlns:atom="http://www.w3.org/2005/Atom"/>
+</Schema>
+</edmx:DataServices>
+</edmx:Edmx>

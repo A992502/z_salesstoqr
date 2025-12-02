@@ -1,0 +1,105 @@
+<mvc:View controllerName="com.stqr.zsalesstoqr.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+      <content>
+            
+            <VBox id="headerVBox" class="sapUiSmallMargin">
+                <Title id="headerTitle" text="Header Data" level="H2"/>
+                
+                <FlexBox id="idWarehouseFlex" alignItems="Center">
+                    <Label id="lblWarehouse" text="Warehouse:" labelFor="warehouseInput"/>
+                    <Input id="warehouseInput"/>
+                    <Text id="txtWarehouseHint" text="" />
+                </FlexBox>
+
+                <FlexBox id="idPlant" alignItems="Center">
+                    <Label id="lblPlant" text="Plant:" labelFor="plantInput"/>
+                    <Input id="plantInput"/>
+                    <Text id="txtPlantHint" text="" />
+                </FlexBox>
+
+                <FlexBox id="idDelivery" alignItems="Center">
+                    <Label id="lblDelivery" text="TO Number:" labelFor="deliveryInput"/>
+                    <Input id="deliveryInput"/>
+                    <Text id="txtDeliveryHint" text="" />
+                </FlexBox>
+            </VBox>
+<Button id="onGetItems" 
+               text="Get Items" 
+               press="onGetItems" 
+               type="Emphasized" 
+               class="sapUiSmallMarginBegin"/>
+
+               <Button id="onrefresh" 
+               text="Clear" 
+               press="onrefresh" 
+               type="Emphasized" 
+               class="sapUiSmallMarginBegin"/>
+            
+            <VBox id="itemVBox" class="sapUiSmallMargin">
+                <Title id="itemTitle" text="Item Data" level="H2"/>
+                <Table id="dataTable" items="{item>/data}" 
+   growing="true" 
+   growingThreshold="10">
+                    <columns>
+                        <Column id="colMaterialNo">
+                            <Text id="txtColMaterialNo" text="Mat No"/>
+                        </Column>
+                        <Column id="colMaterialDesc">
+                            <Text id="txtColMaterialDesc" text="Mat Desc"/>
+                        </Column>
+                        <Column id="colBatch">
+                            <Text id="txtColBatch" text="Batch"/>
+                        </Column>
+                        <Column id="colQuantity">
+                            <Text id="txtColQuantity" text="Actual Qty"/>
+
+                        </Column> 
+                         <Column id="colQuantityss">
+                            <Text id="txtColQuantityss" text="Scan QR"/>
+                        </Column>
+                        
+                        <Column id="colQuantitys">
+                            <Text id="txtColQuantitys" text="Scanned Qty"/>
+                        </Column>
+                        <Column id="colStType">
+                            <Text id="txtColStType" text="St Type"/>
+                        </Column>
+                        <Column id="colStSection">
+                            <Text id="txtColStSection" text="St Section"/>
+                        </Column>
+                        <Column id="colBin">
+                            <Text id="txtColBin" text="Bin"/>
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem id="rowItem">
+                            <cells>
+                                <Text id="txtMaterialNo" text="{item>matnr}"/>
+                                <Text id="txtMaterialDesc" text="{item>maktx}"/>
+                                <Text id="txtBatch" text="{item>charg}"/>
+                                <Text id="txtQuantity" text="{item>quan}" />
+                                <Input id="txtQuantityss"  liveChange='filldataQuan'/>
+                                <Text id="txtQuantitys" text="{item>scannedQty}" />
+                                <Text id="txtStType" text="{item>stType}" />
+                                <Text id="txtStSection" text="{item>stSection}"/>
+                                <Text id="txtBin" text="{item>stBin}"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+
+
+            <HBox id="footerHBox" class="sapUiSmallMargin" justifyContent="Center">
+                    <Button id="messagePopoverBtn" icon="sap-icon://message-popup" text="{/messageCount}" type="Emphasized" press="handleMessagePopoverPress"/>
+
+                <Button id="btnPost" text="POST" type="Emphasized" press="onPost"/>
+                <Button id="btnClear" text="CLEAR" type="Reject" press="onClear"/>
+                
+            </HBox>
+        </content>
+    </Page>
+</mvc:View>
